@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tinig Studio</title>
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161A33'/%3E%3Cg fill='%23FFB627'%3E%3Crect x='7' y='12' width='3' height='8' rx='1.5'/%3E%3Crect x='12.5' y='7' width='3' height='18' rx='1.5'/%3E%3Crect x='18' y='10' width='3' height='12' rx='1.5'/%3E%3Crect x='23.5' y='13' width='3' height='6' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="#speech" aria-label="Tinig Studio home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><rect x="5" y="12" width="3.2" height="8" rx="1.6"/><rect x="11" y="6" width="3.2" height="20" rx="1.6"/><rect x="17" y="9" width="3.2" height="14" rx="1.6"/><rect x="23" y="13" width="3.2" height="6" rx="1.6"/></g></svg>
+      <span>Tinig</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#speech" data-view="speech">Text to speech</a>
+      <a href="#voices" data-view="voices">Voice library</a>
+      <a href="#design" data-view="design">Design a voice</a>
+      <a href="#clone" data-view="clone">Clone a voice</a>
+      <a href="#transcribe" data-view="transcribe">Transcribe</a>
+      <a href="#dub" data-view="dub">Dub</a>
+      <a href="#history" data-view="history">History</a>
+    </nav>
+    <div class="device" id="device" title="Graphics card in use">Checking your graphics card</div>
+  </aside>
+
+  <main class="stage" id="stage">
+
+    <!-- ============ TEXT TO SPEECH ============ -->
+    <section class="view" id="view-speech" aria-labelledby="h-speech">
+      <header class="view-head">
+        <h1 id="h-speech">Text to speech</h1>
+        <p>Write a script, choose a voice, and get studio-quality audio in Tagalog, English or 28 other languages.</p>
+      </header>
+      <div class="speech-grid">
+        <div class="editor">
+          <textarea id="script" spellcheck="true" placeholder="Start writing your script here.
+
+Kumusta, mga ka-Nummy! Today I'm showing you something you'll love.
+
+Add a pause with [pause 1s]. Blank lines become longer breaths."></textarea>
+          <div class="editor-foot">
+            <span id="charcount">0 characters</span>
+            <button class="btn primary" id="btn-speak">Generate speech</button>
+          </div>
+          <div class="jobline" id="speech-status" hidden></div>
+        </div>
+        <div class="controls">
+          <div class="field">
+            <label for="voice-picker-btn">Voice</label>
+            <button class="voice-picker" id="voice-picker-btn" aria-haspopup="listbox" aria-expanded="false">
+              <span class="vp-print" id="vp-print"></span>
+              <span class="vp-text"><strong id="vp-name">Default voice</strong><small id="vp-sub">No sample, the model picks a voice</small></span>
+              <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </button>
+            <div class="voice-menu" id="voice-menu" role="listbox" hidden></div>
+          </div>
+          <div class="field">
+            <label for="style">Delivery</label>
+            <input id="style" type="text" placeholder="For example: excited, a little fast, smiling" autocomplete="off">
+            <div class="chips" id="style-chips">
+              <button type="button" data-style="calm and warm">Calm</button>
+              <button type="button" data-style="excited and energetic, slightly fast">Excited</button>
+              <button type="button" data-style="soft whisper, intimate">Whisper</button>
+              <button type="button" data-style="sad and slow, emotional">Sad</button>
+              <button type="button" data-style="confident news anchor, clear">Anchor</button>
+              <button type="button" data-style="playful and teasing, laughing a little">Playful</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="label-row"><label for="speed">Speed</label><output id="speed-out">1.00×</output></div>
+            <input id="speed" type="range" min="0.7" max="1.3" step="0.05" value="1">
+          </div>
+          <div class="field">
+            <span class="label" id="quality-label">Quality</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="quality-label" id="quality">
+              <button role="radio" data-value="fast" aria-checked="false">Fast</button>
+              <button role="radio" data-value="balanced" aria-checked="true">Balanced</button>
+              <button role="radio" data-value="best" aria-checked="false">Best</button>
+            </div>
+          </div>
+          <details class="more">
+            <summary>Fine-tuning</summary>
+            <div class="field">
+              <div class="label-row"><label for="guidance">Follow the voice and delivery</label><output id="guidance-out">2.0</output></div>
+              <input id="guidance" type="range" min="1" max="3" step="0.1" value="2">
+              <p class="hint">Higher sticks closer to the voice and delivery notes. Too high can sound stiff.</p>
+            </div>
+            <label class="check"><input type="checkbox" id="closest" checked> Closest match to the voice sample</label>
+            <p class="hint">Turn off if a cloned voice keeps the accent of its sample when speaking another language.</p>
+          </details>
+        </div>
+      </div>
+      <h2 class="sub">Recent takes</h2>
+      <ul class="takes" id="recent-takes"></ul>
+    </section>
+
+    <!-- ============ VOICE LIBRARY ============ -->
+    <section class="view" id="view-voices" aria-labelledby="h-voices" hidden>
+      <header class="view-head row">
+        <div>
+          <h1 id="h-voices">Voice library</h1>
+          <p>Every voice you design or clone lives here. Use any of them in speech and dubbing.</p>
+        </div>
+        <div class="head-actions">
+          <a class="btn" href="#design">Design a voice</a>
+          <a class="btn" href="#clone">Clone a voice</a>
+        </div>
+      </header>
+      <div class="jobline" id="starter-status" hidden></div>
+      <ul class="voice-list" id="voice-list"></ul>
+    </section>
+
+    <!-- ============ DESIGN ============ -->
+    <section class="view" id="view-design" aria-labelledby="h-design" hidden>
+      <header class="view-head">
+        <h1 id="h-design">Design a voice</h1>
+        <p>Describe a voice that doesn't exist yet. You'll get three takes to choose from.</p>
+      </header>
+      <div class="form-cols">
+        <div class="field">
+          <label for="design-desc">Describe the voice</label>
+          <textarea id="design-desc" rows="4" placeholder="A Filipino man in his thirties, deep and husky, speaks slowly like he's telling a ghost story by candlelight"></textarea>
+          <div class="chips" id="design-chips">
+            <button type="button">A young Filipina, bubbly and fast, like a TikTok food reviewer</button>
+            <button type="button">An old ship captain, gravelly, weary, telling a sea legend</button>
+            <button type="button">A calm female meditation guide, breathy and slow</button>
+            <button type="button">An ancient Greek oracle, echoing, mysterious and grand</button>
+          </div>
+        </div>
+        <div>
+          <div class="field">
+            <label for="design-text">What the voice says in the previews</label>
+            <textarea id="design-text" rows="3"></textarea>
+          </div>
+          <div class="field">
+            <label for="design-lang">Preview language</label>
+            <select id="design-lang" class="lang-select"></select>
+          </div>
+        </div>
+      </div>
+      <div class="actions"><button class="btn primary" id="btn-design">Design three takes</button></div>
+      <div class="jobline" id="design-status" hidden></div>
+      <ul class="previews" id="design-results"></ul>
+    </section>
+
+    <!-- ============ CLONE ============ -->
+    <section class="view" id="view-clone" aria-labelledby="h-clone" hidden>
+      <header class="view-head">
+        <h1 id="h-clone">Clone a voice</h1>
+        <p>Record or upload 10 to 30 seconds of clear speech. One speaker, no music, a quiet room.</p>
+      </header>
+      <div class="clone-grid">
+        <div class="booth">
+          <div class="segmented wide" role="tablist" aria-label="Sample source">
+            <button role="tab" id="tab-record" aria-selected="true" aria-controls="clone-record">Record</button>
+            <button role="tab" id="tab-upload" aria-selected="false" aria-controls="clone-upload">Upload a file</button>
+          </div>
+          <div id="clone-record" role="tabpanel" aria-labelledby="tab-record">
+            <button class="rec" id="btn-rec" aria-label="Start recording"><span></span></button>
+            <canvas class="meter" id="rec-meter" width="600" height="80" aria-hidden="true"></canvas>
+            <p class="rec-time" id="rec-time">Press to record. Read the lines below in your normal voice.</p>
+            <blockquote class="read-me" id="read-me">Every morning I make coffee, open the window, and listen to the neighborhood wake up. Some days are loud, some are quiet, but they always start with a small, ordinary joy.</blockquote>
+          </div>
+          <div id="clone-upload" role="tabpanel" aria-labelledby="tab-upload" hidden>
+            <label class="drop" id="clone-drop">
+              <input type="file" id="clone-file" accept="audio/*,video/*">
+              <strong>Drop an audio or video file</strong>
+              <span>MP3, WAV, M4A, MP4 and more. Only the first 30 seconds are used.</span>
+            </label>
+          </div>
+          <audio id="clone-preview" controls hidden></audio>
+        </div>
+        <div>
+          <div class="field">
+            <label for="clone-name">Voice name</label>
+            <input id="clone-name" type="text" placeholder="My voice">
+          </div>
+          <div class="field">
+            <label for="clone-lang">Language spoken in the sample</label>
+            <select id="clone-lang" class="lang-select"></select>
+          </div>
+          <div class="field">
+            <label for="clone-transcript">What the sample says <span class="opt">(optional)</span></label>
+            <textarea id="clone-transcript" rows="3" placeholder="Leave empty and Tinig will write it down for you"></textarea>
+          </div>
+          <label class="check"><input type="checkbox" id="clone-clean" checked> Remove background noise</label>
+          <label class="check"><input type="checkbox" id="clone-consent"> This is my voice, or I have the speaker's permission to clone it</label>
+          <div class="actions"><button class="btn primary" id="btn-clone" disabled>Clone voice</button></div>
+          <div class="jobline" id="clone-status" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRANSCRIBE ============ -->
+    <section class="view" id="view-transcribe" aria-labelledby="h-transcribe" hidden>
+      <header class="view-head">
+        <h1 id="h-transcribe">Transcribe</h1>
+        <p>Turn speech into text and subtitles. Works with Taglish too.</p>
+      </header>
+      <div class="inline-form">
+        <label class="drop slim" id="stt-drop">
+          <input type="file" id="stt-file" accept="audio/*,video/*">
+          <strong id="stt-file-name">Choose an audio or video file</strong>
+          <span>Or drop it here</span>
+        </label>
+        <div class="field">
+          <label for="stt-lang">Spoken language</label>
+          <select id="stt-lang" class="lang-select" data-auto="1"></select>
+        </div>
+        <button class="btn primary" id="btn-stt" disabled>Transcribe</button>
+      </div>
+      <div class="jobline" id="stt-status" hidden></div>
+      <div class="transcript" id="stt-result" hidden>
+        <div class="transcript-head">
+          <audio id="stt-audio" controls></audio>
+          <span class="stt-meta" id="stt-meta"></span>
+          <div class="downloads" id="stt-downloads"></div>
+        </div>
+        <ol class="segments" id="stt-segments"></ol>
+      </div>
+    </section>
+
+    <!-- ============ DUB ============ -->
+    <section class="view" id="view-dub" aria-labelledby="h-dub" hidden>
+      <header class="view-head">
+        <h1 id="h-dub">Dub</h1>
+        <p>Translate a video or audio file into another language, in the original speaker's voice.</p>
+      </header>
+      <div class="inline-form">
+        <label class="drop slim" id="dub-drop">
+          <input type="file" id="dub-file" accept="audio/*,video/*">
+          <strong id="dub-file-name">Choose a video or audio file</strong>
+          <span>Or drop it here</span>
+        </label>
+        <div class="field">
+          <label for="dub-from">From</label>
+          <select id="dub-from" class="lang-select" data-auto="1"></select>
+        </div>
+        <div class="field">
+          <label for="dub-to">To</label>
+          <select id="dub-to" class="lang-select"></select>
+        </div>
+        <button class="btn primary" id="btn-dub" disabled>Transcribe and translate</button>
+      </div>
+      <div class="jobline" id="dub-status" hidden></div>
+      <ol class="how" id="dub-how">
+        <li><strong>Listen and translate</strong>Tinig writes down every line and translates it. Nothing is spoken yet.</li>
+        <li><strong>Check the lines</strong>Fix any translation, or shorten lines so they fit the speaker's timing.</li>
+        <li><strong>Render</strong>Each line is spoken in the original speaker's voice, or one from your library, and placed back on the video.</li>
+      </ol>
+      <div id="dub-editor" hidden>
+        <h2 class="sub">Check the translation</h2>
+        <p class="hint">Edit any line before rendering. Shorter lines fit the timing better. Keeping a little of the original audio underneath keeps music and room sound, so the dub doesn't feel empty.</p>
+        <ol class="dub-lines" id="dub-lines"></ol>
+        <div class="dub-settings">
+          <div class="field">
+            <label for="dub-voice">Voice</label>
+            <select id="dub-voice"></select>
+          </div>
+          <div class="field">
+            <div class="label-row"><label for="dub-bg">Original audio underneath</label><output id="dub-bg-out">12%</output></div>
+            <input id="dub-bg" type="range" min="0" max="0.5" step="0.01" value="0.12">
+          </div>
+          <button class="btn primary" id="btn-render">Render dub</button>
+        </div>
+        <div class="jobline" id="render-status" hidden></div>
+        <div class="dub-output" id="dub-output" hidden></div>
+      </div>
+    </section>
+
+    <!-- ============ HISTORY ============ -->
+    <section class="view" id="view-history" aria-labelledby="h-history" hidden>
+      <header class="view-head">
+        <h1 id="h-history">History</h1>
+        <p>Everything you've made, newest first. Files are saved in the data folder on your PC.</p>
+      </header>
+      <ul class="takes" id="history-list"></ul>
+    </section>
+  </main>
+
+  <footer class="player" id="player" aria-label="Player">
+    <button class="play" id="pl-play" aria-label="Play" disabled>
+      <svg viewBox="0 0 24 24" class="i-play"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+      <svg viewBox="0 0 24 24" class="i-pause"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+    </button>
+    <div class="pl-meta">
+      <strong id="pl-title">Nothing playing</strong>
+      <small id="pl-sub">Generate something to hear it here</small>
+    </div>
+    <canvas id="pl-wave" class="pl-wave" height="56" aria-label="Waveform. Click to jump to a point."></canvas>
+    <span class="pl-time" id="pl-time">0:00</span>
+    <a class="btn ghost" id="pl-download" download hidden>Download MP3</a>
+    <audio id="pl-audio" preload="auto"></audio>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

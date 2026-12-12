@@ -1,0 +1,20 @@
+# Used only if the full install fails. VoxCPM is then installed without its optional extras.
+transformers>=4.46
+accelerate
+sentencepiece
+einops
+librosa
+soundfile
+pydantic
+tqdm
+safetensors
+huggingface-hub
+inflect
+addict
+simplejson
+sortedcontainers
+fastapi
+uvicorn
+python-multipart
+numpy
+imageio-ffmpeg

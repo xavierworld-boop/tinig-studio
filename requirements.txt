@@ -1,0 +1,10 @@
+voxcpm>=2.0.3
+transformers>=4.46
+accelerate
+sentencepiece
+fastapi
+uvicorn
+python-multipart
+soundfile
+numpy
+imageio-ffmpeg

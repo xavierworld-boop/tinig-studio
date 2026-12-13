@@ -21,6 +21,29 @@ def sample_line(lang: str | None) -> str:
 
 
 # ------------------------------------------------------------------ helpers
+def DESIGN_STEPS() -> int:
+    """Voice design previews use a bit more care on a graphics card, and Fast on a processor."""
+    from .engines.models import device_info
+    return config.QUALITY_STEPS["fast"] if device_info()["device"] == "cpu" else 12
+
+
+class Eta:
+    """Estimates time left from how long the finished parts took, weighted by text length."""
+    def __init__(self, sizes: list[int]):
+        self.sizes, self.done, self.start = sizes, 0, time.time()
+
+    def text(self) -> str:
+        if self.done == 0:
+            return ""
+        spent = time.time() - self.start
+        left = spent / sum(self.sizes[:self.done]) * sum(self.sizes[self.done:])
+        if left < 45:
+            return ", almost done"
+        mins = round(left / 60)
+        return f", about {mins} min left" if mins < 90 else f", about {left / 3600:.1f} hours left"
+
+
+
 def peaks(wav: np.ndarray, n: int = 160) -> list[float]:
     if len(wav) == 0:
         return [0.0] * n
@@ -131,9 +154,11 @@ def generate_speech(job, text: str, voice_id: str | None, style: str = "", speed
     cond = voice_conditioning(voice, closest)
     pieces = split_script(text)
     out = []
+    eta = Eta([len(c) + 20 for c, _ in pieces])
     for i, (chunk, pause) in enumerate(pieces):
-        job.progress(f"Speaking part {i + 1} of {len(pieces)}", i / max(1, len(pieces)))
+        job.progress(f"Speaking part {i + 1} of {len(pieces)}{eta.text()}", i / max(1, len(pieces)))
         wav = tts.synth(chunk, style=style or None, cfg=guidance, steps=steps, **cond)
+        eta.done += 1
         out.append(audio.fade(trim_silence(wav, sr), sr))
         if pause:
             out.append(audio.silence(pause, sr))
@@ -197,17 +222,20 @@ def design_previews(job, description: str, text: str, count: int = 3, language: 
     if len(description) < 10:
         raise ValueError("Describe the voice in a bit more detail, for example its age, gender, accent, tone and pace.")
     text = (text or "").strip() or sample_line(language)
+    count = max(1, min(4, int(count)))
     tts = MODELS.tts(job.progress)
     results = []
-    for i in range(max(1, min(4, int(count)))):
-        job.progress(f"Designing option {i + 1} of {count}", i / count)
-        wav = tts.synth(text, style=description, steps=12)
+    eta = Eta([1] * count)
+    for i in range(count):
+        job.progress(f"Designing option {i + 1} of {count}{eta.text()}", i / count)
+        wav = tts.synth(text, style=description, steps=DESIGN_STEPS())
         wav = audio.loudness_normalize(audio.fade(trim_silence(wav, tts.sr), tts.sr), tts.sr)
         pid = store.new_id("prev")
         folder = config.PREVIEWS_DIR / pid
         wav_path, mp3_path = _save_output(wav, tts.sr, folder, "preview")
         (folder / "info.json").write_text(json.dumps(
             {"description": description, "text": text, "language": language}), encoding="utf-8")
+        eta.done += 1
         results.append({"preview_id": pid, "url": store.url_for(mp3_path),
                         "duration": round(len(wav) / tts.sr, 2), "peaks": peaks(wav, 120)})
     return results
@@ -248,7 +276,7 @@ def create_starter_voices(job) -> list[dict]:
     for i, p in enumerate(STARTER_VOICES):
         job.progress(f"Creating {p['name']} ({i + 1} of {len(STARTER_VOICES)})", i / len(STARTER_VOICES))
         text = sample_line(p["language"])
-        wav = tts.synth(text, style=p["description"], steps=12)
+        wav = tts.synth(text, style=p["description"], steps=DESIGN_STEPS())
         wav = audio.loudness_normalize(audio.fade(trim_silence(wav, tts.sr), tts.sr), tts.sr)
         voice_id = store.new_id("voice")
         d = store.voice_dir(voice_id)
@@ -406,9 +434,11 @@ def dub_render(job, pid: str, segments: list[dict] | None, voice_id: str | None,
     segs = [s for s in proj["segments"] if s["translation"].strip()]
     track = np.zeros(int((proj["duration"] + 3) * sr), dtype=np.float32)
     steps = config.QUALITY_STEPS.get(quality, 10)
+    eta = Eta([len(x["translation"]) + 20 for x in segs])
     for i, s in enumerate(segs):
-        job.progress(f"Dubbing line {i + 1} of {len(segs)}", 0.05 + 0.85 * i / max(1, len(segs)))
+        job.progress(f"Dubbing line {i + 1} of {len(segs)}{eta.text()}", 0.05 + 0.85 * i / max(1, len(segs)))
         wav = trim_silence(tts.synth(s["translation"], steps=steps, **cond), sr)
+        eta.done += 1
         target = max(0.4, s["end"] - s["start"])
         nxt = segs[i + 1]["start"] if i + 1 < len(segs) else proj["duration"] + 1.0
         room = max(target, min(nxt - s["start"], target * 1.25))

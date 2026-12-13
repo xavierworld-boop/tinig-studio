@@ -155,6 +155,7 @@ input[type="range"] { width: 100%; accent-color: var(--mango); height: 22px; }
 }
 .segmented button[aria-checked="true"], .segmented button[aria-selected="true"] { background: var(--pearl); color: var(--night); font-weight: 600; }
 
+.cpu-note { margin: -6px 0 20px; padding: 12px 14px; border-radius: var(--r-m); background: rgba(255, 182, 39, 0.08); color: var(--haze); font-size: var(--t-xs); line-height: 1.5; }
 details.more { border-top: 1px solid var(--line); padding-top: 14px; }
 details.more summary { cursor: pointer; color: var(--haze); font-size: var(--t-s); font-weight: 600; margin-bottom: 14px; }
 details.more .check { margin-top: 4px; }

@@ -195,6 +195,13 @@ async function init() {
   const dev = s.device, box = $("#device");
   box.innerHTML = `<strong>${esc(dev.gpu)}</strong>${dev.vram_gb ? `${dev.vram_gb} GB graphics memory` : ""}${s.mock ? "Fake audio for testing" : ""}`;
   if (!dev.ok && !s.mock) { box.classList.add("warn"); box.insertAdjacentHTML("beforeend", "<br>Needs an NVIDIA card with 8 GB for good speed"); }
+  if (dev.device === "cpu") {
+    box.classList.add("warn");
+    box.innerHTML = "<strong>Processor mode</strong>No NVIDIA graphics card found, so speech takes a few minutes per sentence";
+    state.quality = "fast";
+    $$("#quality button").forEach(x => x.setAttribute("aria-checked", String(x.dataset.value === "fast")));
+    $("#cpu-note").hidden = false;
+  }
   $$(".lang-select").forEach(sel => {
     const auto = sel.dataset.auto ? `<option value="">Detect automatically</option>` : "";
     sel.innerHTML = auto + state.languages.map(l => `<option value="${l.code}">${esc(l.name)}</option>`).join("");
@@ -560,7 +567,7 @@ $("#btn-render").addEventListener("click", async () => {
   const segments = $$("#dub-lines li").map(li => ({ id: +li.dataset.id, translation: $("textarea", li).value }));
   const btn = $("#btn-render"); btn.disabled = true;
   try {
-    const proj = await runJob(postJSON(`/api/dub/${p.id}/render`, { segments, voice_id: $("#dub-voice").value || null, original_volume: +$("#dub-bg").value }), $("#render-status"));
+    const proj = await runJob(postJSON(`/api/dub/${p.id}/render`, { segments, voice_id: $("#dub-voice").value || null, original_volume: +$("#dub-bg").value, quality: state.quality }), $("#render-status"));
     const o = proj.outputs, out = $("#dub-output");
     out.innerHTML = (o.video ? `<video src="${o.video}" controls></video>` : `<audio src="${o.audio}" controls></audio>`)
       + `<div class="downloads">${o.video ? `<a class="btn" href="${o.video}" download>Download video</a>` : ""}<a class="btn" href="${o.audio}" download>Download MP3</a><a class="btn" href="${o.wav}" download>Download WAV</a><a class="btn" href="${o.srt}" download>Download subtitles</a></div>`;

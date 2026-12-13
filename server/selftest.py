@@ -92,8 +92,10 @@ def main():
             secs = len(wav) / tts.sr
             audio.save_wav(OUT / f"speech_{lang}.wav", wav, tts.sr)
             made[lang] = OUT / f"speech_{lang}.wav"
-            speed = secs / max(0.01, time.time() - t)
-            return 1.0 < secs < 20.0, f"{secs:.1f} s of audio, {speed:.1f}x real time, saved to {made[lang].name}"
+            took = time.time() - t
+            pace = (f"{secs / took:.1f}x faster than real time" if took < secs
+                    else f"each second of audio took {took / secs:.0f} seconds to make")
+            return 1.0 < secs < 20.0, f"{secs:.1f} s of audio, {pace}, saved to {made[lang].name}"
         return run
     step("4. Speak Tagalog", t_speak("tl"))
     step("5. Speak English", t_speak("en"))

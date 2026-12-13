@@ -43,8 +43,10 @@ class Models:
 
     # ---------- memory management ----------
     def _small_gpu(self) -> bool:
+        """True when memory is tight: processor-only PCs, or graphics cards under 14 GB.
+        Then only one AI model stays loaded at a time, so Windows never has to swap to disk."""
         info = device_info()
-        return info["device"] == "cuda" and info["vram_gb"] < 14
+        return info["device"] == "cpu" or (info["device"] == "cuda" and info["vram_gb"] < 14)
 
     def _free(self, *names):
         for n in names:

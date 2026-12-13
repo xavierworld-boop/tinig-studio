@@ -80,8 +80,9 @@ def change_speed(audio: np.ndarray, sr: int, factor: float) -> np.ndarray:
     return np.frombuffer(raw, dtype=np.float32).copy()
 
 
-def loudness_normalize(audio: np.ndarray, sr: int, target_db: float = -18.0) -> np.ndarray:
-    """Even out the level of speech (about -16 LUFS for the default) with a gentle peak limiter."""
+def loudness_normalize(audio: np.ndarray, sr: int, target_db: float = -14.0) -> np.ndarray:
+    """Even out the level of speech to about -16 LUFS, the level social apps play voice at,
+    with a gentle peak limiter so it never distorts."""
     audio = np.asarray(audio, dtype=np.float32)
     if len(audio) < sr // 10:
         return audio
@@ -98,7 +99,7 @@ def loudness_normalize(audio: np.ndarray, sr: int, target_db: float = -18.0) -> 
     mag = np.abs(out)
     over = mag > knee
     out[over] = np.sign(out[over]) * (knee + (1 - knee) * np.tanh((mag[over] - knee) / (1 - knee)))
-    return out * 0.97
+    return out * 0.93
 
 
 def to_mp3(wav_path, mp3_path, bitrate: str = "192k"):

@@ -1,6 +1,6 @@
 ---
 name: insatiable-taste
-description: A relentless quality bar for everything you are asked for — reels and videos, product ads, web pages and UI, copy and captions, code, plans, even a one-line answer. Use it on every task in this repo before you start and again before you say you're done, even when the request is small, casual or says "quick". It sets the standard, picks the right specialist skill (hyperframes, impeccable, taste-skill, emil, superpowers), and forces a look-at-it-yourself critique loop so nothing ships that merely "works".
+description: A relentless quality bar for everything you are asked for — reels and videos, product ads, web pages and UI, copy and captions, code, plans, even a one-line answer. Use it on every task in this repo before you start and again before you say you're done, even when the request is small, casual or says "quick". It sets the standard, picks the right specialist skill (hyperframes, impeccable, taste-skill, emil, superpowers), and forces a look-at-it-yourself critique loop and a scored self-examination (a strict scorecard with a pass bar and a REVIEW.md record) so nothing ships that merely "works". Also use it whenever asked to rate, grade, judge, review or "test yourself" on any piece of work.
 ---
 
 # Insatiable taste
@@ -38,7 +38,19 @@ This is the part that makes the difference. Never judge from the code alone — 
 3. **Fix the top ones, then look again.** One more round almost always pays. Stop when the remaining flaws are genuinely minor, or when fixing them needs something only they have (a photo, a fact, a decision).
 4. **Run the hard checks the domain has:** `hyperframes check`, linters, tests, type checks, contrast, loudness (-16 to -14 LUFS, true peak ≤ -1 dBTP for social).
 
-## 4. When you hand it over
+## 4. Self-examination: test yourself before anyone else does
+
+The critique loop fixes flaws while you work. Self-examination is the exam at the end: a cold, scored judgment of the finished piece, as if someone else made it and you were paid to grade it.
+
+1. **Go cold.** Judge only what the audience gets: the rendered video, the screenshot, the page in a browser, the diff and its test run. Not your plan, not your intentions, not how hard it was. If you catch yourself writing "I meant it to…", that's a point lost.
+2. **Score it** with the scorecard for its kind of work in `references/scorecard.md`: each line 1 to 10, with one sentence of evidence you can point at (a timestamp, a frame, a file and line). No evidence, no score above 6.
+3. **Apply the bar.** It passes only if the average is 8 or more and no single line is below 6. Be strict: 10 is world-class, 8 is "I'd post this under my own name", 5 is "it works".
+4. **Compare against the best.** Name the strongest real-world example of this kind of work you know (a top café's reel, a well-known product page, a respected open-source library) and say honestly where yours falls short of it.
+5. **If it fails, it isn't done.** Fix the lowest lines and re-sit the exam. If a line can't rise without something only the person has (a better photo, a fact, music access), say so and score it as it is — never inflate.
+6. **Keep the record.** Write the scorecard to `REVIEW.md` beside the work (or append to it), with the date, the scores, the verdict and what changed since the last exam. Over time this shows whether the work is getting better; read the previous review before starting similar work and don't repeat its flaws.
+7. **Show your grade.** When handing over, give the verdict and the two weakest lines in one or two plain sentences. Honest low scores build more trust than a pass you didn't earn.
+
+## 5. When you hand it over
 
 - Lead with the result, in plain words. Show it (send the file, the screenshot, the link).
 - Be honest about what's still weak and what would make it better — the one or two things you'd push next, and what you need from them to do it.

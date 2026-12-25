@@ -24,3 +24,26 @@ Next, in order:
 5. Story: merge the name card into the call to action and cut the end hold to about 3 s.
 
 Compared with the best café reels: those open on a pour or a close-up in motion in the first second and fill the frame edge to edge. This reel opens on a static cutout.
+
+---
+
+# Exam 2: v2 after fixes, renders/nummy-01-taste-v2.mp4 (17.4 s)
+
+Date: 2026-12-25 · Judged cold, from frames, close-ups and measurements of the rendered file.
+
+What changed: drink recut (the first cutout had holes punched in the lid rim, which exam 1 missed); product now fills the frame; the name card merged into the call to action; the cup rises in with a tilt in the first second and slides between scenes; a music bed was added; the audio was mastered.
+
+| Line | Before → now | Evidence |
+|---|---|---|
+| Hook | 7 → 7 | The cup rises and settles in the first 0.8 s under a strong question, but it's still a cutout, not a pour or a sip. |
+| Story | 7 → 8 | Question → three words → "every sip" → name, Order Here and link: no repeat, 2.6 s shorter. |
+| Composition | 4 → 7 | The cup now runs to about y 1470 of 1920 and the ending is a balanced two-column layout. The bottom ~22% is still bean pattern, and the "every sip" scene repeats the hook's framing. |
+| Motion | 6 → 7 | Entrances with weight, push into the layers, the cup exits right and enters the ending from the right; the text is still mostly fade-ins. |
+| Type & copy | 8 → 8 | Unchanged and clean. |
+| Brand & assets | 5 → 6 | Lid rim solid and edges clean at 2× (4.0 s close-up), but the 480 px source is visibly soft when the cup is scaled up for the layers shot. |
+| Sound | 4 → 6 | Music bed plus effects, mastered to −14.3 LUFS with a −1.3 dB peak. The bed was generated in code and couldn't be listened to here, so it's judged on measurements only and capped at 6. |
+| Truth | 7 → 7 | Claims unchanged; the link nummyblend.com is still unconfirmed. |
+
+**Average 7.0 (was 6.0), lowest 6 → still FAIL** (pass needs an average of 8+).
+
+What's left to reach 8 needs the owner: a high-resolution product photo or a short pour clip (fixes Assets and Hook), a real music track (fixes Sound), and the confirmed order link (fixes Truth).

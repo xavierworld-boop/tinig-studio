@@ -42,8 +42,8 @@ This is the part that makes the difference. Never judge from the code alone — 
 
 The critique loop fixes flaws while you work. Self-examination is the exam at the end: a cold, scored judgment of the finished piece, as if someone else made it and you were paid to grade it.
 
-1. **Go cold.** Judge only what the audience gets: the rendered video, the screenshot, the page in a browser, the diff and its test run. Not your plan, not your intentions, not how hard it was. If you catch yourself writing "I meant it to…", that's a point lost.
-2. **Score it** with the scorecard for its kind of work in `references/scorecard.md`: each line 1 to 10, with one sentence of evidence you can point at (a timestamp, a frame, a file and line). No evidence, no score above 6.
+1. **Go cold.** Judge only what the audience gets: the rendered video, the screenshot, the page in a browser, the diff and its test run. Not your plan, not your intentions, not how hard it was. If you catch yourself writing "I meant it to…", that's a point lost. Look closely, not only at the whole: zoom to 2× on the product's edges, the text at its smallest and every cut. Flaws like holes in a cutout only show up close.
+2. **Score it** with the scorecard for its kind of work in `references/scorecard.md`: each line 1 to 10, with one sentence of evidence you can point at (a timestamp, a frame, a file and line). No evidence, no score above 6. Anything you could not actually perceive (music you can't listen to, a page you couldn't open) is capped at 6 and says so.
 3. **Apply the bar.** It passes only if the average is 8 or more and no single line is below 6. Be strict: 10 is world-class, 8 is "I'd post this under my own name", 5 is "it works".
 4. **Compare against the best.** Name the strongest real-world example of this kind of work you know (a top café's reel, a well-known product page, a respected open-source library) and say honestly where yours falls short of it.
 5. **If it fails, it isn't done.** Fix the lowest lines and re-sit the exam. If a line can't rise without something only the person has (a better photo, a fact, music access), say so and score it as it is — never inflate.

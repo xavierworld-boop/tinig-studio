@@ -37,3 +37,9 @@ Not installed:
 - gstack: global install, about 120 MB. It sends code to Codex by default and auto-updates every session.
 - Account-only tools from the carousel: Vercel, Sentry, Perplexity, Firecrawl, Apify, Gemini, Notion, Slack, Zapier, n8n and others.
 - Ollama, Claude in Chrome: they need the user's own computer.
+
+## Using find-skills in the cloud session
+
+- Run it as `NODE_USE_ENV_PROXY=1 npx -y skills find "<topic>"`. Without the variable, Node's fetch skips the proxy and the search fails.
+- skills.sh is allowed on the Default environment.
+- Results are third-party repos. Before `npx skills add` with `-p`, which installs at project scope, read each one's SKILL.md, hooks and scripts, as was done for the skills above.

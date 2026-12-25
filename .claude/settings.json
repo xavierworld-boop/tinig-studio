@@ -8,7 +8,18 @@
     "superpowers@superpowers-marketplace": true,
     "caveman@caveman": true,
     "claude-code-setup@claude-plugins-official": true,
-    "claude-security@claude-plugins-official": true
+    "claude-security@claude-plugins-official": true,
+    "ai-studio@scrolltide": true,
+    "components@scrolltide": true,
+    "shaders@scrolltide": true,
+    "sections@scrolltide": true,
+    "ui@scrolltide": true,
+    "claude-hud@claude-hud": true,
+    "humanizer@humanizer": true,
+    "antialgorithm@antialgorithm": true,
+    "bang-motion@bang-motion": true,
+    "ui-ux-pro-max@ui-ux-pro-max-skill": true,
+    "context7@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "impeccable": {
@@ -57,6 +68,42 @@
       "source": {
         "source": "github",
         "repo": "JuliusBrussee/caveman"
+      }
+    },
+    "claude-hud": {
+      "source": {
+        "source": "github",
+        "repo": "jarrodwatts/claude-hud"
+      }
+    },
+    "humanizer": {
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer"
+      }
+    },
+    "antialgorithm": {
+      "source": {
+        "source": "github",
+        "repo": "mankidev/antialgorithm"
+      }
+    },
+    "bang-motion": {
+      "source": {
+        "source": "github",
+        "repo": "bangtutorial/bang-motion"
+      }
+    },
+    "scrolltide": {
+      "source": {
+        "source": "github",
+        "repo": "scrolltide/ai-studio-skill"
+      }
+    },
+    "ui-ux-pro-max-skill": {
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
       }
     }
   }

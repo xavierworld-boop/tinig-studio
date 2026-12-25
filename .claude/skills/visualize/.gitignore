@@ -1,0 +1,39 @@
+node_modules
+.pnpm-store/
+dist/
+shots/
+*.log
+.DS_Store
+
+# Local working material: kept on disk for building and testing, never published.
+# Planning, research and handover notes
+Plan.md
+ARCHITECTURE.md
+HANDOVER.md
+research/
+# Development-only review tools
+scripts/probe-anatomy.mjs
+scripts/review-rail.mjs
+scripts/review-standard.mjs
+# Skill-building workspace, evals, agent worktrees and scratch scenes
+.skill-forge/
+.claude/
+test/escalator/
+.brooks-lint-history.json
+*.audit.json
+
+# The Stacks: pages and data written by scripts/build-site.mjs (the deploy workflow rebuilds them)
+gallery/index.html
+gallery/404.html
+gallery/data/
+gallery/library/
+gallery/community/
+gallery/how-i-built-it/
+# /visualize publish staging
+.publish/
+gallery/commons/*/*/lesson.safe.html
+
+# Private reference text used for offline source checks
+.sources/
+
+.studio-timer.json

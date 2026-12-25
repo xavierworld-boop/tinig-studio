@@ -2,7 +2,9 @@
   "enabledPlugins": {
     "impeccable@impeccable": true,
     "hyperframes@hyperframes": true,
-    "last30days@last30days-skill": true
+    "last30days@last30days-skill": true,
+    "taste-skill@taste-skill": true,
+    "emil@emilkowalski": true
   },
   "extraKnownMarketplaces": {
     "impeccable": {
@@ -21,6 +23,18 @@
       "source": {
         "source": "github",
         "repo": "mvanhorn/last30days-skill"
+      }
+    },
+    "taste-skill": {
+      "source": {
+        "source": "github",
+        "repo": "leonxlnx/taste-skill"
+      }
+    },
+    "emilkowalski": {
+      "source": {
+        "source": "github",
+        "repo": "emilkowalski/skills"
       }
     }
   }

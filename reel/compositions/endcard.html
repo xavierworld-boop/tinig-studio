@@ -1,0 +1,54 @@
+<template>
+  <style>
+    @font-face{font-family:"Archivo";src:url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:"Archivo",sans-serif;color:#ece8f4;}
+.t{position:absolute;left:120px;width:780px;font-weight:800;font-stretch:112%;letter-spacing:-0.02em;line-height:1.02;margin:0;}
+.q{position:absolute;left:120px;width:760px;font-weight:500;font-size:44px;line-height:1.25;color:#a3a8cc;margin:0;}
+.w{display:inline-block;}
+.m{color:#ffb627;}
+.ui{position:absolute;left:120px;}
+.ui img{box-shadow:0 24px 60px rgba(0,0,0,.45);}
+
+    #root { background: #161a33; }
+    .cl { top: 640px; font-size: 150px; }
+    #ec-c2 { font-size: 104px; }
+    .cl .w { opacity: 0; }
+    #ec-bars { position: absolute; left: 120px; top: 380px; width: 360px; height: 300px; }
+    .ebar { position: absolute; width: 50px; border-radius: 25px; background: #ffb627; transform-origin: 50% 50%; }
+    #ec-word { top: 720px; font-size: 168px; line-height: 0.95; }
+    #ec-word .w { opacity: 0; }
+    #ec-sub { top: 1050px; width: 640px; font-size: 44px; }
+    #ec-sub .w { opacity: 0; }
+    #ec-cta { top: 1170px; width: 640px; font-size: 48px; color: #ece8f4; font-weight: 700; }
+    #ec-cta .w { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <h1 id="ec-c1" class="t cl clip" data-start="0" data-duration="0.85" data-track-index="1"><span class="w m">Libre.</span></h1>
+    <h1 id="ec-c2" class="t cl clip" data-start="0.85" data-duration="1.1" data-track-index="1"><span class="w">Offline</span><br><span class="w">pagka-setup.</span></h1>
+    <h1 id="ec-c3" class="t cl clip" data-start="1.95" data-duration="1.15" data-track-index="1"><span class="w">Sa</span> <span class="w">PC</span> <span class="w">mo.</span></h1>
+    <div id="ec-logo" class="clip" data-start="3.0" data-duration="3.0" data-track-index="0">
+      <div id="ec-bars">
+        <div class="ebar" id="eb1" style="left:0;    top:90px;  height:120px;"></div>
+        <div class="ebar" id="eb2" style="left:92px;  top:0;    height:300px;"></div>
+        <div class="ebar" id="eb3" style="left:184px; top:45px; height:210px;"></div>
+        <div class="ebar" id="eb4" style="left:276px; top:105px; height:90px;"></div>
+      </div>
+    </div>
+    <h1 id="ec-word" class="t clip" data-layout-allow-overlap data-start="3.15" data-duration="2.85" data-track-index="1"><span class="w">T</span><span class="w">i</span><span class="w">n</span><span class="w">i</span><span class="w">g</span><br><span class="w">S</span><span class="w">t</span><span class="w">u</span><span class="w">d</span><span class="w">i</span><span class="w">o</span></h1>
+    <p id="ec-sub" class="q clip" data-start="3.5" data-duration="2.5" data-track-index="2"><span class="w">Tagalog,</span> <span class="w">English</span> <span class="w">at</span> <span class="w">28</span> <span class="w">pang</span> <span class="w">wika.</span></p>
+    <p id="ec-cta" class="q clip" data-start="3.8" data-duration="2.2" data-track-index="3"><span class="w">Libreng</span> <span class="w">i-download.</span></p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = (sel, t, st) => tl.fromTo(sel + " .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: st || 0.07, ease: "power2.out" }, t);
+    const OUT = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power3.in" }, t);
+    W("#ec-c1", 0.02); OUT("#ec-c1", 0.7);
+    W("#ec-c2", 0.87); OUT("#ec-c2", 1.8);
+    W("#ec-c3", 1.97);
+    tl.to("#ec-c3", { y: -360, scale: 0.6, opacity: 0, duration: 0.3, ease: "power3.in", transformOrigin: "0% 50%" }, 2.8);
+    tl.fromTo(".ebar", { scaleY: 0, y: 200 }, { scaleY: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.06 }, 3.0);
+    tl.fromTo("#ec-word .w", { opacity: 0.2, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, stagger: 0.035, ease: "power2.out" }, 3.15);
+    W("#ec-sub", 3.5); W("#ec-cta", 3.8);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

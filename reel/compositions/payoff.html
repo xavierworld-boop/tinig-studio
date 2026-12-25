@@ -1,0 +1,39 @@
+<template>
+  <style>
+    @font-face{font-family:"Archivo";src:url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:"Archivo",sans-serif;color:#ece8f4;}
+.t{position:absolute;left:120px;width:780px;font-weight:800;font-stretch:112%;letter-spacing:-0.02em;line-height:1.02;margin:0;}
+.q{position:absolute;left:120px;width:760px;font-weight:500;font-size:44px;line-height:1.25;color:#a3a8cc;margin:0;}
+.w{display:inline-block;}
+.m{color:#ffb627;}
+.ui{position:absolute;left:120px;}
+.ui img{box-shadow:0 24px 60px rgba(0,0,0,.45);}
+
+    #root { background: #161a33; }
+    #po-count { position: absolute; left: 120px; top: 330px; margin: 0; font-weight: 800; font-stretch: 112%; letter-spacing: -0.03em; font-size: 190px; line-height: 1; color: #ffb627; }
+    #po-unit { top: 530px; font-size: 48px; color: #ece8f4; }
+    #po-unit .w { opacity: 0; }
+    #po-claim { top: 300px; font-size: 112px; }
+    #po-claim .w { opacity: 0; }
+    #po-long { top: 660px; width: 660px; }
+    #po-long img { display: block; width: 660px; border-radius: 28px; }
+  </style>
+  <div id="root" data-composition-id="payoff" data-width="1080" data-height="1920">
+    <p id="po-count" class="clip" data-start="0" data-duration="2.3" data-track-index="1">0</p>
+    <p id="po-unit" class="q clip" data-start="0.2" data-duration="2.1" data-track-index="2"><span class="w">characters.</span> <span class="w">Buong</span> <span class="w">kabanata,</span> <span class="w">isang</span> <span class="w">click.</span></p>
+    <h1 id="po-claim" class="t clip" data-start="2.3" data-duration="2.1" data-track-index="1"><span class="w">Walang</span> <span class="w">credits.</span><br><span class="w">Walang</span> <span class="w m">limit.</span></h1>
+    <div id="po-long" class="ui clip" data-start="0" data-duration="4.4" data-track-index="0"><div id="po-long-in"><img src="assets/ui/long.png" alt="A 3,113-character chapter being generated"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const el = document.querySelector("#po-count"); const c = { v: 0 };
+    tl.fromTo("#po-long-in", { y: 700, opacity: 0.6 }, { y: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, 0);
+    tl.fromTo(c, { v: 0 }, { v: 3113, duration: 1.3, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(c.v).toLocaleString("en-US"); } }, 0.15);
+    tl.fromTo("#po-unit .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.07, ease: "power2.out" }, 0.3);
+    tl.to("#po-count, #po-unit", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 2.1);
+    tl.fromTo("#po-claim .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.09, ease: "power2.out" }, 2.32);
+    tl.to("#po-claim", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power3.in" }, 4.22);
+    tl.to("#po-long-in", { y: -60, opacity: 0, duration: 0.2, ease: "power3.in" }, 4.18);
+    window.__timelines["payoff"] = tl;
+  </script>
+</template>

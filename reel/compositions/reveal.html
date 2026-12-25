@@ -1,0 +1,43 @@
+<template>
+  <style>
+    @font-face{font-family:"Archivo";src:url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:"Archivo",sans-serif;color:#ece8f4;}
+.t{position:absolute;left:120px;width:780px;font-weight:800;font-stretch:112%;letter-spacing:-0.02em;line-height:1.02;margin:0;}
+.q{position:absolute;left:120px;width:760px;font-weight:500;font-size:44px;line-height:1.25;color:#a3a8cc;margin:0;}
+.w{display:inline-block;}
+.m{color:#ffb627;}
+.ui{position:absolute;left:120px;}
+.ui img{box-shadow:0 24px 60px rgba(0,0,0,.45);}
+
+    #root { background: #161a33; }
+    #rev-bars { position: absolute; left: 120px; top: 330px; width: 520px; height: 440px; }
+    .rbar { position: absolute; width: 72px; border-radius: 36px; background: #ffb627; }
+    #rev-word { top: 820px; font-size: 168px; line-height: 0.95; }
+    #rev-word .w { opacity: 0; }
+    #rev-sub { top: 1150px; width: 640px; font-size: 46px; color: #ece8f4; }
+    #rev-sub .w { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1080" data-height="1920">
+    <div id="rev-logo" class="clip" data-start="0" data-duration="3" data-track-index="0">
+      <div id="rev-bars">
+        <div class="rbar" id="rb1" style="left:0;   top:130px; height:180px;"></div>
+        <div class="rbar" id="rb2" style="left:132px; top:0;   height:440px;"></div>
+        <div class="rbar" id="rb3" style="left:264px; top:65px; height:310px;"></div>
+        <div class="rbar" id="rb4" style="left:396px; top:155px; height:130px;"></div>
+      </div>
+    </div>
+    <h1 id="rev-word" class="t clip" data-layout-allow-overlap data-start="0.75" data-duration="2.25" data-track-index="1"><span class="w">T</span><span class="w">i</span><span class="w">n</span><span class="w">i</span><span class="w">g</span><br><span class="w">S</span><span class="w">t</span><span class="w">u</span><span class="w">d</span><span class="w">i</span><span class="w">o</span></h1>
+    <p id="rev-sub" class="q clip" data-start="1.2" data-duration="1.8" data-track-index="2"><span class="w">Text</span> <span class="w">to</span> <span class="w">speech</span> <span class="w">na</span> <span class="w m">walang</span> <span class="w m">limit.</span></p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rev-bars", { scale: 1.5, opacity: 0.4, filter: "blur(10px)", transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0);
+    const amps = [[0.45, 1, 0.6, 1], [1, 0.5, 1, 0.8], [0.7, 1, 0.4, 1], [1, 0.6, 1, 0.5]];
+    ["#rb1", "#rb2", "#rb3", "#rb4"].forEach((id, i) => {
+      tl.fromTo(id, { scaleY: amps[i][0] }, { keyframes: amps[i].slice(1).map(v => ({ scaleY: v, duration: 0.16, ease: "sine.inOut" })) }, 0.2 + i * 0.03);
+    });
+    tl.fromTo("#rev-word .w", { opacity: 0.25, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, stagger: 0.035, ease: "power2.out" }, 0.75);
+    tl.fromTo("#rev-sub .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.07, ease: "power2.out" }, 1.2);
+    window.__timelines["reveal"] = tl;
+  </script>
+</template>

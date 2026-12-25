@@ -1,0 +1,97 @@
+<template>
+  <style>
+    @font-face{font-family:"Archivo";src:url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:"Archivo",sans-serif;color:#ece8f4;}
+.t{position:absolute;left:120px;width:780px;font-weight:800;font-stretch:112%;letter-spacing:-0.02em;line-height:1.02;margin:0;}
+.q{position:absolute;left:120px;width:760px;font-weight:500;font-size:44px;line-height:1.25;color:#a3a8cc;margin:0;}
+.w{display:inline-block;}
+.m{color:#ffb627;}
+.ui{position:absolute;left:120px;}
+.ui img{box-shadow:0 24px 60px rgba(0,0,0,.45);}
+
+    #root { background: #161a33; }
+    .vt { top: 300px; font-size: 120px; }
+    .vt .w { opacity: 0; }
+    #pf-v1s { top: 450px; }
+    #pf-v1s .w { opacity: 0; }
+    #pf-editor { top: 600px; width: 660px; }
+    #pf-editor img { display: block; width: 660px; border-radius: 28px; }
+    .cov { position: absolute; left: 22px; width: 630px; background: #1f2446; transform-origin: 100% 50%; }
+    #pf-card { top: 620px; width: 660px; }
+    #pf-card img, #pf-picker img { display: block; width: 660px; border-radius: 28px; }
+    #pf-picker { top: 980px; width: 660px; border-radius: 18px; }
+    #pf-btn { position: absolute; left: 120px; top: 780px; width: 660px; }
+    #pf-btn img { display: block; width: 660px; }
+    #pf-mango { position: absolute; inset: 0; background: #ffb627; }
+    #pf-v4 { color: #161a33; }
+    #pf-pick2 { top: 640px; width: 660px; border-radius: 18px; }
+    #pf-pick2 img { display: block; width: 660px; border-radius: 18px; }
+    #pf-wave { position: absolute; left: 120px; top: 820px; width: 760px; height: 200px; border-radius: 28px; overflow: hidden; background: #1f2446; box-shadow: 0 24px 60px rgba(60,30,0,.35); }
+    #pf-wave img { position: absolute; left: 0; top: 0; height: 200px; }
+    #pf-time { position: absolute; left: 120px; top: 1070px; font-size: 64px; font-weight: 700; font-stretch: 112%; color: #161a33; margin: 0; }
+    .cur { position: absolute; left: 0; top: 0; width: 60px; height: 78px; }
+  </style>
+  <div id="root" data-composition-id="proof" data-width="1080" data-height="1920">
+    <!-- verb 1: write -->
+    <h1 id="pf-v1" class="t vt clip" data-start="0" data-duration="2.6" data-track-index="1"><span class="w">Isulat.</span></h1>
+    <p id="pf-v1s" class="q clip" data-start="0.3" data-duration="2.3" data-track-index="2"><span class="w">Kahit</span> <span class="w">mahaba.</span> <span class="w">Kahit</span> <span class="w m">Taglish.</span></p>
+    <div id="pf-editor" class="ui clip" data-start="0" data-duration="2.6" data-track-index="0">
+      <div id="pf-ed-in"><img src="assets/ui/editor.png" alt="Tinig editor with a Taglish script">
+        <div class="cov" id="cv1" style="top:28px; height:46px;"></div>
+        <div class="cov" id="cv2" style="top:75px; height:45px;"></div>
+        <div class="cov" id="cv3" style="top:120px; height:45px;"></div>
+        <div class="cov" id="cv4" style="top:213px; height:45px;"></div>
+        <div class="cov" id="cv5" style="top:258px; height:45px;"></div>
+      </div>
+    </div>
+    <!-- verb 2: pick a voice -->
+    <h1 id="pf-v2" class="t vt clip" data-start="2.6" data-duration="2.6" data-track-index="1"><span class="w">Pumili</span> <span class="w">ng</span> <span class="w">boses.</span></h1>
+    <div id="pf-card" class="ui clip" data-start="2.6" data-duration="2.6" data-track-index="0"><div id="pf-card-in"><img src="assets/ui/card-lola.png" alt="Lola Ising voice card"></div></div>
+    <div id="pf-picker" class="ui clip" data-start="4.0" data-duration="1.2" data-track-index="2"><div id="pf-picker-in"><img src="assets/ui/voice-picker.png" alt="Voice picker set to Lola Ising"></div></div>
+    <div id="pf-cur1" class="clip" data-start="3.0" data-duration="2.2" data-track-index="3"><div class="cur" id="pf-c1"><svg viewBox="0 0 40 52" width="60" height="78"><path d="M3 3 L3 43 L13 33 L20 49 L27 46 L20 30 L35 30 Z" fill="#ffffff" stroke="#14151a" stroke-width="3" stroke-linejoin="round"/></svg></div></div>
+    <!-- verb 3: generate -->
+    <h1 id="pf-v3" class="t vt clip" data-start="5.2" data-duration="2.45" data-track-index="1"><span class="w">I-generate.</span></h1>
+    <div id="pf-btn" class="clip" data-start="5.2" data-duration="2.6" data-track-index="0"><div id="pf-btn-in"><img src="assets/ui/btn-speak.png" alt="Generate speech button"></div></div>
+    <div id="pf-cur2" class="clip" data-start="5.5" data-duration="1.85" data-track-index="3"><div class="cur" id="pf-c2"><svg viewBox="0 0 40 52" width="60" height="78"><path d="M3 3 L3 43 L13 33 L20 49 L27 46 L20 30 L35 30 Z" fill="#ffffff" stroke="#14151a" stroke-width="3" stroke-linejoin="round"/></svg></div></div>
+    <!-- verb 4: listen -->
+    <div id="pf-mango" class="clip" data-start="7.65" data-duration="2.75" data-track-index="4" data-layout-ignore></div>
+    <h1 id="pf-v4" class="t vt clip" data-start="7.8" data-duration="2.6" data-track-index="1"><span class="w">Pakinggan.</span></h1>
+    <div id="pf-pick2" class="ui clip" data-start="7.8" data-duration="2.6" data-track-index="2"><div id="pf-pick2-in"><img src="assets/ui/voice-picker.png" alt="Lola Ising"></div></div>
+    <div id="pf-wave" data-layout-allow-overflow class="clip" data-start="7.8" data-duration="2.6" data-track-index="0"><img id="pf-wave-img" src="assets/ui/wave.png" alt="Waveform of the generated take"></div>
+    <p id="pf-time" class="clip" data-start="7.8" data-duration="2.6" data-track-index="3">0:00 / 0:12</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = (sel, t) => tl.fromTo(sel + " .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.07, ease: "power2.out" }, t);
+    const OUT = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power3.in" }, t);
+    // v1
+    W("#pf-v1", 0.02); W("#pf-v1s", 0.35);
+    tl.fromTo("#pf-ed-in", { scale: 1.06, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 0);
+    ["#cv1", "#cv2", "#cv3", "#cv4", "#cv5"].forEach((id, i) => tl.fromTo(id, { scaleX: 1 }, { scaleX: 0, duration: 0.36, ease: "none" }, 0.3 + i * 0.4));
+    OUT("#pf-v1", 2.42); OUT("#pf-v1s", 2.42); tl.to("#pf-ed-in", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 2.42);
+    // v2
+    W("#pf-v2", 2.62);
+    tl.fromTo("#pf-card-in", { scale: 1.08, opacity: 0, filter: "blur(8px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 2.6);
+    tl.fromTo("#pf-c1", { x: 880, y: 1380 }, { x: 452, y: 832, duration: 0.6, ease: "power3.inOut" }, 3.1);
+    tl.fromTo("#pf-c1", { scale: 1 }, { keyframes: [{ scale: 0.86, duration: 0.07 }, { scale: 1, duration: 0.09 }] }, 3.85);
+    tl.fromTo("#pf-picker-in", { y: -40, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 4.0);
+    OUT("#pf-v2", 5.02); tl.to("#pf-card-in, #pf-picker-in", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 5.02);
+    // v3
+    W("#pf-v3", 5.22);
+    tl.fromTo("#pf-btn-in", { scale: 1.12, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 5.2);
+    tl.fromTo("#pf-c2", { x: 760, y: 1300 }, { x: 430, y: 862, duration: 0.6, ease: "power3.inOut" }, 5.6);
+    tl.fromTo("#pf-c2", { scale: 1 }, { keyframes: [{ scale: 0.86, duration: 0.07 }, { scale: 1, duration: 0.09 }] }, 6.4);
+    tl.fromTo("#pf-btn-in img", { scale: 1 }, { keyframes: [{ scale: 0.95, duration: 0.07 }, { scale: 1, duration: 0.12 }] }, 6.4);
+    OUT("#pf-v3", 7.25);
+    tl.to("#pf-c2", { opacity: 0, duration: 0.12 }, 7.2);
+    tl.to("#pf-btn-in", { scale: 7, duration: 0.36, ease: "power3.in", transformOrigin: "50% 50%" }, 7.32);
+    // v4
+    tl.fromTo("#pf-v4 .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out" }, 7.85);
+    tl.fromTo("#pf-pick2-in", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 7.85);
+    tl.fromTo("#pf-wave", { clipPath: "inset(0 100% 0 0 round 28px)" }, { clipPath: "inset(0 0% 0 0 round 28px)", duration: 0.5, ease: "expo.out" }, 7.95);
+    tl.fromTo("#pf-wave-img", { x: 0 }, { x: -880, duration: 2.3, ease: "none" }, 8.05);
+    const tm = document.querySelector("#pf-time"); const s = { v: 0 };
+    tl.fromTo(s, { v: 0 }, { v: 9, duration: 2.3, ease: "none", onUpdate: () => { tm.textContent = "0:" + String(Math.floor(s.v)).padStart(2, "0") + " / 0:12"; } }, 8.05);
+    window.__timelines["proof"] = tl;
+  </script>
+</template>

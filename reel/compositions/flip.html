@@ -1,0 +1,54 @@
+<template>
+  <style>
+    @font-face{font-family:"Archivo";src:url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:"Archivo",sans-serif;color:#ece8f4;}
+.t{position:absolute;left:120px;width:780px;font-weight:800;font-stretch:112%;letter-spacing:-0.02em;line-height:1.02;margin:0;}
+.q{position:absolute;left:120px;width:760px;font-weight:500;font-size:44px;line-height:1.25;color:#a3a8cc;margin:0;}
+.w{display:inline-block;}
+.m{color:#ffb627;}
+.ui{position:absolute;left:120px;}
+.ui img{box-shadow:0 24px 60px rgba(0,0,0,.45);}
+
+    #root { background: #e4e5ea; }
+    #flip-flood { position: absolute; inset: 0; background: #161a33; clip-path: circle(0% at 440px 920px); }
+    #flip-stamp { position: absolute; left: 120px; top: 840px; width: 640px; padding: 32px 36px; background: #ff5c6c; color: #fff; border-radius: 18px; box-shadow: 0 20px 50px rgba(160,20,40,.35); }
+    #flip-stamp .big { font-weight: 800; font-stretch: 100%; font-size: 58px; line-height: 1; letter-spacing: -0.02em; }
+    #flip-stamp .small { font-size: 30px; font-weight: 500; margin-top: 14px; }
+    #flip-title { top: 320px; font-size: 124px; }
+    #flip-title .w { opacity: 0; }
+    #flip-world { position: absolute; inset: 0; }
+    #flip-mon { position: absolute; left: 240px; top: 860px; width: 540px; height: 320px; border: 10px solid #343b6b; border-radius: 26px; background: #1f2446; }
+    #flip-stand { position: absolute; left: 470px; top: 1180px; width: 80px; height: 40px; background: #343b6b; }
+    #flip-foot { position: absolute; left: 400px; top: 1216px; width: 220px; height: 14px; border-radius: 7px; background: #343b6b; }
+    .fbar { position: absolute; width: 34px; border-radius: 17px; background: #ffb627; transform-origin: 50% 50%; }
+  </style>
+  <div id="root" data-composition-id="flip" data-width="1080" data-height="1920">
+    <div id="flip-flood" class="clip" data-start="0" data-duration="3" data-track-index="0" data-layout-ignore></div>
+    <div id="flip-stamp-wrap" class="clip" data-start="0" data-duration="0.8" data-track-index="2">
+      <div id="flip-stamp"><div class="big">0 characters left</div><div class="small">Upgrade your plan to keep going</div></div>
+    </div>
+    <h1 id="flip-title" class="t clip" data-start="0.45" data-duration="2.55" data-track-index="1"><span class="w">Paano</span> <span class="w">kung</span><br><span class="w">sa</span> <span class="w">sarili</span> <span class="w">mong</span> <span class="w m">PC?</span></h1>
+    <div id="flip-pc" class="clip" data-start="1.1" data-duration="1.9" data-track-index="3">
+      <div id="flip-world">
+        <div id="flip-mon">
+          <div class="fbar" id="fb1" style="left:178px; top:120px; height:80px;"></div>
+          <div class="fbar" id="fb2" style="left:238px; top:60px; height:200px;"></div>
+          <div class="fbar" id="fb3" style="left:298px; top:90px; height:140px;"></div>
+          <div class="fbar" id="fb4" style="left:358px; top:130px; height:60px;"></div>
+        </div>
+        <div id="flip-stand"></div><div id="flip-foot"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#flip-stamp", { rotation: -5, y: 0, opacity: 1 }, { rotation: -14, y: 260, opacity: 0, duration: 0.4, ease: "power3.in" }, 0.25);
+    tl.fromTo("#flip-flood", { clipPath: "circle(0% at 440px 920px)" }, { clipPath: "circle(130% at 440px 920px)", duration: 0.6, ease: "power2.inOut" }, 0.05);
+    tl.fromTo("#flip-title .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.07, ease: "power2.out" }, 0.5);
+    tl.fromTo("#flip-mon, #flip-stand, #flip-foot", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.04 }, 1.1);
+    tl.fromTo(".fbar", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "expo.out", stagger: 0.07 }, 1.5);
+    tl.to("#flip-title", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 2.55);
+    tl.fromTo("#flip-world", { scale: 1, transformOrigin: "510px 1020px" }, { scale: 4.2, duration: 0.42, ease: "power3.in" }, 2.58);
+    window.__timelines["flip"] = tl;
+  </script>
+</template>

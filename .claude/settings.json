@@ -4,7 +4,11 @@
     "hyperframes@hyperframes": true,
     "last30days@last30days-skill": true,
     "taste-skill@taste-skill": true,
-    "emil@emilkowalski": true
+    "emil@emilkowalski": true,
+    "superpowers@superpowers-marketplace": true,
+    "caveman@caveman": true,
+    "claude-code-setup@claude-plugins-official": true,
+    "claude-security@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "impeccable": {
@@ -35,6 +39,24 @@
       "source": {
         "source": "github",
         "repo": "emilkowalski/skills"
+      }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "superpowers-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "obra/superpowers-marketplace"
+      }
+    },
+    "caveman": {
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman"
       }
     }
   }
